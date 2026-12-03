@@ -225,6 +225,11 @@ export function ProductFormFields({
     if (description !== initialValues.description) return true;
     if (limited !== initialValues.limited) return true;
     if (singleStock !== initialValues.singleStock) return true;
+    const stockKeys = new Set([
+      ...Object.keys(initialValues.variantStocks),
+      ...Object.keys(variantStocks),
+    ]);
+    if ([...stockKeys].some((key) => variantStocks[key] !== initialValues.variantStocks[key])) return true;
     if (hasStory !== initialValues.hasStory) return true;
     if (storyTitle !== initialValues.story.title) return true;
     if (storyBody !== initialValues.story.body) return true;
@@ -242,6 +247,7 @@ export function ProductFormFields({
     description,
     limited,
     singleStock,
+    variantStocks,
     hasStory,
     storyTitle,
     storyBody,

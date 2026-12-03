@@ -267,7 +267,9 @@ function ProductEditForm({
       const variantStocksPayload = product.variants
         ?.map((v) => {
           const key = v.combination.join(" / ") || "(default)";
-          const stockStr = values.variantStocks[key];
+          const stockStr = v.combination.length === 0
+            ? values.singleStock
+            : values.variantStocks[key];
           return { id: v.id, stock: Number(stockStr ?? 0) };
         })
         .filter((v) => !isNaN(v.stock));
